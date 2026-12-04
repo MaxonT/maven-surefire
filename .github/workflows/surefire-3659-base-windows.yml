@@ -1,0 +1,24 @@
+name: PR 3659 exact base Windows comparison
+on:
+  push:
+    branches: ['tmp/ci-*']
+jobs:
+  build:
+    uses: apache/maven-gh-actions-shared/.github/workflows/maven-verify.yml@v5
+    with:
+      ff-run: false
+      jdk-matrix: '[ "8" ]'
+      os-matrix: '[ "windows-latest" ]'
+      maven-matrix: '[ "3.10.2" ]'
+      jdk-toolchain: |
+        11
+        17
+        21
+        25
+      verify-goal: 'clean verify -nsu -P run-its "-Dsurefire.test.toolchain.jdkHome=$JAVA_HOME_25_X64"'
+      verify-fail-fast: false
+      timeout-minutes: 100
+      failure-upload-path: |
+        **/target/surefire-reports/**
+        **/target/failsafe-reports/**
+        **/target/it/**
